@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Weather App</title>
+    <link rel="stylesheet" href="static/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Capriola&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="container">
+    <h1><img src="static\weather-icon.png" alt="Weather Icon">
+    Weather Application</h1>
+    <form method="POST">
+        <input type="text" name="location" placeholder="Enter city or location" required>
+        <button type="submit">Get Weather</button>
+    </form>
+
+    {% if error %}
+        <p class="error">{{ error }}</p>
+    {% endif %}
+
+    {% if weather %}
+        <div class="weather-box">
+            <h2>{{ weather.location.name }}, {{ weather.location.country }}</h2>
+
+            <p>🌡 Temperature: <strong>{{ weather.current.temp_c }} °C</strong></p>
+            <p>☁ Condition: <strong>{{ weather.current.condition.text }}</strong></p>
+            <p>💧 Humidity: <strong>{{ weather.current.humidity }}%</strong></p>
+            <p>🌬 Wind Speed: <strong>{{ weather.current.wind_kph }} km/h</strong></p>
+            <p>👁 Visibility: <strong>{{ weather.current.vis_km }} km</strong></p>
+            <p>🔆 UV Index: <strong>{{ weather.current.uv }}</strong></p>
+
+            <h3>🌫 Air Quality Index</h3>
+            <p>PM2.5: {{ weather.current.air_quality.pm2_5 }}</p>
+            <p>PM10: {{ weather.current.air_quality.pm10 }}</p>
+            <p>CO: {{ weather.current.air_quality.co }}</p>
+            <p>NO₂: {{ weather.current.air_quality.no2 }}</p>
+        </div>
+    {% endif %}
+</div>
+
+</body>
+</html>
